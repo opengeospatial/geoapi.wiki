@@ -28,5 +28,5 @@ Above roadmap is tentative and may change at any time.
 |Referencing (ISO 19111)  |need update |to do
 |Java - Python bridge     |done        |in progress
 |Feature                  |done        |may not apply
-|Specification            |in progress |in progress
-|Conformance test         |need update |use bridge
+|OGC specification        |in progress |in progress
+|Conformance test         |need update |done through bridge
