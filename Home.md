@@ -1,0 +1,20 @@
+# GeoAPI roadmap
+
+The current release is GeoAPI 3.0.1, published as an
+[Open Geospatial Consortium standard](http://www.opengeospatial.org/standards/geoapi/).
+All future versions numbered 3._x_ shall be binary compatible with GeoAPI 3.0.
+Future versions numbered 4._x_ may have incompatible changes.
+Content of the next planned versions may be:
+
+* **GeoAPI 4.0:** current content of
+  [geoapi directory on master branch](https://github.com/opengeospatial/geoapi/tree/master/geoapi/src/main),
+  pending completion of the work documented in the status section below.
+* **GeoAPI 3.1:** the Java interfaces of GeoAPI 4.0
+  with incompatible changes replaced by API strictly compatible with GeoAPI 3.1.
+  This release does not include Python classes since there is no backward-compatibility to preserve.
+  The modified interfaces are in the [3.1 branch](https://github.com/opengeospatial/geoapi/tree/3.1.x).
+* **GeoAPI 4.1:** content of GeoAPI 4.0 with addition of [coverages interfaces currently in
+  pending directory](https://github.com/opengeospatial/geoapi/tree/master/geoapi-pending/src/main/java/org/opengis/coverage).
+* **GeoAPI 3.2:** same content than GeoAPI 4.1 with backward compatibility with GeoAPI 3.1 preserved.
+
+Above roadmap is tentative and may change at any time.
