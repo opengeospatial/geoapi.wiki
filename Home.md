@@ -18,3 +18,15 @@ Content of the next planned versions may be:
 * **GeoAPI 3.2:** same content than GeoAPI 4.1 with backward compatibility with GeoAPI 3.1 preserved.
 
 Above roadmap is tentative and may change at any time.
+
+# Completion status for GeoAPI 3.1 / 4.0
+
+|Functionality            |Java        |Python
+|-------------------------|:----------:|:------------:
+|Metadata (ISO 19115)     |done        |done
+|Data Quality (ISO 19157) |need update |need update
+|Referencing (ISO 19111)  |need update |to do
+|Java - Python bridge     |done        |in progress
+|Feature                  |done        |may not apply
+|Specification            |in progress |in progress
+|Conformance test         |need update |use bridge
