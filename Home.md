@@ -18,8 +18,14 @@ Content of the next planned versions may be:
 * **GeoAPI 3.2:** same content than GeoAPI 4.1 with backward compatibility with GeoAPI 3.1 preserved.
 
 Above roadmap is tentative and may change at any time.
+Completion status is given below.
+The current state of the work can be browsed at the following locations for convenience:
 
-# Completion status for GeoAPI 3.1 / 4.0
+* [OGC specification](http://www.geoapi.org/snapshot/standard_document.html)
+* [Java interfaces](http://www.geoapi.org/snapshot/javadoc/index.html)
+* [Python interfaces](http://www.geoapi.org/snapshot/python/index.html)
+
+## Completion status for GeoAPI 3.1 / 4.0
 
 |Functionality            |Java        |Python
 |-------------------------|:----------:|:------------:
