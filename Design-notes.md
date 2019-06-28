@@ -2,11 +2,34 @@
 
 ## Why `Optional<T>` constructs are not used
 
-For each property, ISO 19111 and 19115 standards specifies if the property is optional, mandatory or conditional. Since Java 8, optional properties of type `T` could be represented by `Optional<T>` return type in the signature of getter methods. However GeoAPI currently does not use this construct for the following reasons:
+For each property, ISO 19111 and 19115 standards specifies if the property is optional, mandatory or conditional. Since Java 8, optional properties of type `T` can be represented by `Optional<T>`  in getter method signatures. However GeoAPI does not use this construct for the following reasons:
 
 * Backward compatibility with GeoAPI 3.0, which was defined before Java 8.
-* The getter methods in `org.opengis.metadata` packages can be used with the JavaBeans pattern. While GeoAPI does not define the corresponding setter methods (this is left to implementors), the interfaces was designed with that pattern in mind. JavaBeans require getter return type to be the same than setter argument type.
+* The getter methods in `org.opengis.metadata` packages can be used with the JavaBeans pattern. While GeoAPI does not define the corresponding setter methods (this is left to implementors), the interfaces were designed with that pattern in mind. JavaBeans require getter return type to be the same than setter argument type.
 * Frameworks like JAXB depend on above-cited JavaBeans pattern and are not (at the time of writing) compatible with `Optional`.
-* ISO specifications also have a "conditional" obligation level, which sit between "mandatory" and "optional". While we can map "mandatory" to `T` and "optional" to `Optional<T>`, the "conditional" properties are in a gray area for which we have no clear pattern to apply.
+* ISO specifications also have a "conditional" obligation level in addition of "mandatory" and "optional". We can map "mandatory" to `T` and "optional" to `Optional<T>`, but we can not choose easily whether "conditional" should map to `T` or `Optional<T>`; this is a gray area.
 * Obligation level sometime change between different versions of ISO standards. If getter return types reflect obligation levels, this add one more risk of incompatible changes in future GeoAPI versions.
-* Covariance like `Optional<? extends T>` makes optional verbose, while a plain `T` return type is implicitly covariant.
+* Wildcard bounds like `Optional<? extends T>` makes optional verbose. By contrast a plain `T` return type is implicitly covariant.
+
+
+
+## Why wildcard bounds in collections
+
+Many properties defined in ISO standards allow multiple values. Those properties are represented by collections in Java interfaces. GeoAPI uses wildcard bounds (e.g. `Collection<? extends T>`) for many of them. The reason are:
+
+* We sometime need to override a properties in a sub-interface with collection elements restricted to a sub-type (type covariance) in order to comply to some restriction documented in OGC/ISO standards. This is possible only if the collection use wildcard bounds.
+* Make easier the use of frameworks like JAXB or Hibernate. Those frameworks require implementation classes, for example `Collection<MyImplementationOfT>`. Using wildcard bounds make that possible.
+
+
+
+## Which interface methods have default body
+
+Since Java 8, it is possible to provide a default implementation for methods in interfaces. Without default methods, implementors are forced to provide an implementation for all methods enumerated in an interface, including the optional ones, even when they are irrelevant to their needs. Default methods can reduce this pain. The policy about whether to provide a default method or not is as below, in order (the first matching criterion apply):
+
+1. All deprecated properties, no matter their obligation level, have default methods delegating the computation to the non-deprecated properties.
+2. Mandatory properties have no default methods. Implementors are forced to provide an implementation.
+3. Optional properties have default methods typically implemented as `return Collections.emptyList()` or, if the property is not a collection, `return null`.
+4. Conditional properties in unions have default methods as if they were optional properties. The reason is that only one property in an union shall be provided and all other properties left to `null` or `emptyList`.
+5. Other conditional properties may or may not have default methods, defined on a case-by-case basis. Some reasons for providing a default method are:
+    * When conditional properties are used in a way very similar to union even if the interface is not an union (e.g. `LegalConstraints`).
+    * When a conditional property is closely related to an optional property (e.g. the unit of measurement of another property given as number).
