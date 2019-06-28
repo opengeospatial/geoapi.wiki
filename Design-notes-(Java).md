@@ -1,3 +1,19 @@
+# How unions are represented
+
+Some structures in OGC/ISO standards are defined as unions instead than interface. There is no direct equivalent for unions in the Java language. GeoAPI represents union as ordinary interfaces with a documentation saying (usually) that exactly one method shall return a non-null or non-empty value. While only one value is allowed in theory, in some cases like `ParameterValue` more than one method can provide a value if those methods provide
+the same information in different forms (e.g. a numerical value as integer or as floating point).
+
+
+
+# Why wildcard bounds in collections
+
+Many properties defined in ISO standards allow multiple values. Those properties are represented by collections in Java interfaces. GeoAPI uses wildcard bounds (e.g. `Collection<? extends T>`) for many of them. The reason are:
+
+* We sometime need to override a properties in a sub-interface with collection elements restricted to a sub-type (type covariance) in order to comply to some restriction documented in OGC/ISO standards. This is possible only if the collection use wildcard bounds.
+* Make easier the use of frameworks like JAXB or Hibernate. Those frameworks require implementation classes, for example `Collection<MyImplementationOfT>`. Using wildcard bounds make that possible.
+
+
+
 # Why `Optional<T>` constructs are not used
 
 For each property, ISO 19111 and 19115 standards specifies if the property is optional, mandatory or conditional. Since Java 8, optional properties of type `T` can be represented by `Optional<T>` in getter method signatures. However GeoAPI does not use this construct for the following reasons:
@@ -8,15 +24,6 @@ For each property, ISO 19111 and 19115 standards specifies if the property is op
 * ISO specifications also have a "conditional" obligation level in addition of "mandatory" and "optional". We can map "mandatory" to `T` and "optional" to `Optional<T>`, but we can not choose easily whether "conditional" should map to `T` or `Optional<T>`; this is a gray area.
 * Obligation level sometime change between different versions of ISO standards. If getter return types reflect obligation levels, this add one more risk of incompatible changes in future GeoAPI versions.
 * Wildcard bounds like `Optional<? extends T>` makes optional verbose. By contrast a plain `T` return type is implicitly covariant.
-
-
-
-# Why wildcard bounds in collections
-
-Many properties defined in ISO standards allow multiple values. Those properties are represented by collections in Java interfaces. GeoAPI uses wildcard bounds (e.g. `Collection<? extends T>`) for many of them. The reason are:
-
-* We sometime need to override a properties in a sub-interface with collection elements restricted to a sub-type (type covariance) in order to comply to some restriction documented in OGC/ISO standards. This is possible only if the collection use wildcard bounds.
-* Make easier the use of frameworks like JAXB or Hibernate. Those frameworks require implementation classes, for example `Collection<MyImplementationOfT>`. Using wildcard bounds make that possible.
 
 
 
