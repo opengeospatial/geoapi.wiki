@@ -10,7 +10,7 @@ Content of the next planned versions may be:
   [geoapi directory on master branch](https://github.com/opengeospatial/geoapi/tree/master/geoapi/src/main),
   pending completion of the work documented in the status section below.
 * **GeoAPI 3.1:** the Java interfaces of GeoAPI 4.0
-  with incompatible changes replaced by API strictly compatible with GeoAPI 3.1.
+  with incompatible changes replaced by API strictly compatible with GeoAPI 3.0.1.
   This release does not include Python classes since there is no backward-compatibility to preserve.
   The modified interfaces are in the [3.1 branch](https://github.com/opengeospatial/geoapi/tree/3.1.x).
 * **GeoAPI 4.1:** content of GeoAPI 4.0 with addition of [coverages interfaces currently in
@@ -36,3 +36,5 @@ The current state of the work can be browsed at the following locations for conv
 |Feature                  |done        |may not apply
 |OGC specification        |in progress |in progress
 |Conformance test         |need update |done through bridge
+
+See also the [projects page](https://github.com/opengeospatial/geoapi/projects).
