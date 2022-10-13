@@ -30,7 +30,7 @@ The current state of the work can be browsed at the following locations for conv
 |Functionality            |Java        |Python
 |-------------------------|:----------:|:------------:
 |Metadata (ISO 19115)     |done        |done
-|Data Quality (ISO 19157) |need update |need update
+|Data Quality (ISO 19157) |done        |partial
 |Referencing (ISO 19111)  |need update |to do
 |Java - Python bridge     |done        |in progress
 |Feature                  |done        |may not apply
