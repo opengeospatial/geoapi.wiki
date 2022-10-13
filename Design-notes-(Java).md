@@ -79,55 +79,55 @@ in order (the first matching criterion apply):
    The following table lists the choices applied in GeoAPI:
 
 **Legend:**
-:heavy_check_mark: means that no default implementation is provided - implementors have to define those methods.
-:x: means that a default implementation returning null or an empty collection is provided.
+:x: means that no default implementation is provided - implementors have to define those methods.
+:heavy_check_mark: means that a default implementation returning null or an empty collection is provided.
 This list omits unions and deprecated methods.
 
 | Interface                   | Method                           | Default            |
 | :-------------------------- | :------------------------------- | :----------------: |
-| Metadata                    | `getLocalesAndCharsets()`        | :heavy_check_mark: |
-|                             | `getParentMetadata()`            | :heavy_check_mark: |
-|                             | `getMetadataScopes()`            | :x:                |
-| Identification              | `getTopicCategories()`           | :x:                |
-|                             | `getExtents()`                   | :x:                |
-| DataIdentification          | `getLocalesAndCharsets()`        | :heavy_check_mark: |
-| ServiceIdentification       | `getCouplingType()`              | :x:                |
-|                             | `getCoupledResources()`          | :heavy_check_mark: |
-| Extent                      | `getDescription()`               | :heavy_check_mark: |
-|                             | `getGeographicElements()`        | :heavy_check_mark: |
-|                             | `getVerticalElements()`          | :heavy_check_mark: |
-|                             | `getTemporalElements()`          | :heavy_check_mark: |
-| VerticalExtent              | `getVerticalCRS()`               | :x:                |
-| Party                       | `getName()`                      | :x:                |
-| Individual                  | `getPositionName()`              | :heavy_check_mark: |
-| Organisation                | `getLogo()`                      | :heavy_check_mark: |
-| LegalConstraints            | `getAccessConstraints()`         | :heavy_check_mark: |
-|                             | `getUseConstraints()`            | :heavy_check_mark: |
-|                             | `getOtherConstraints()`          | :heavy_check_mark: |
-| FeatureCatalogueDescription | `getFeatureCatalogueCitations()` | :x:                |
-| SampleDimension             | `getUnits()`                     | :heavy_check_mark: |
-| Distribution                | `getDistributionFormats()`       | :x:                |
-| Distributor                 | `getDistributorFormats()`        | :x:                |
-| Medium                      | `getDensityUnits()`              | :heavy_check_mark: |
-| Lineage                     | `getStatement()`                 | :x:                |
-|                             | `getProcessSteps()`              | :x:                |
-|                             | `getSources()`                   | :x:                |
-| Source                      | `getDescription()`               | :x:                |
-|                             | `getScope()`                     | :x:                |
-| AssociatedResource          | `getName()`                      | :x:                |
-|                             | `getMetadataReference()`         | :heavy_check_mark: |
-| DataQuality                 | `getReports()`                   | :x:                |
-|                             | `getLineage()`                   | :x:                |
-| ExtendedElementInformation  | `getObligation()`                | :x:                |
-|                             | `getCondition()`                 | :x:                |
-|                             | `getMaximumOccurrence()`         | :x:                |
-|                             | `getDomainValue()`               | :x:                |
-| Georectified                | `getCheckPointDescription()`     | :x:                |
-| Ellipsoid                   | `getSemiMinorAxis()`             | :x:                |
-|                             | `getInverseFlattening()`         | :x:                |
-|                             | `isIvfDefinitive()`              | :x:                |
-| PrimeMeridian               | `getGreenwichLongitude()`        | :x:                |
-| CoordinateSystemAxis        | `getRangeMeaning()`              | :heavy_check_mark: |
-| CoordinateOperation         | `getSourceCRS()`                 | :x:                |
-|                             | `getTargetCRS()`                 | :x:                |
-|                             | `getVersion()`                   | :x:                |
+| Metadata                    | `getLocalesAndCharsets()`        | :x:                |
+|                             | `getParentMetadata()`            | :x:                |
+|                             | `getMetadataScopes()`            | :heavy_check_mark: |
+| Identification              | `getTopicCategories()`           | :heavy_check_mark: |
+|                             | `getExtents()`                   | :heavy_check_mark: |
+| DataIdentification          | `getLocalesAndCharsets()`        | :x:                |
+| ServiceIdentification       | `getCouplingType()`              | :heavy_check_mark: |
+|                             | `getCoupledResources()`          | :x:                |
+| Extent                      | `getDescription()`               | :x:                |
+|                             | `getGeographicElements()`        | :x:                |
+|                             | `getVerticalElements()`          | :x:                |
+|                             | `getTemporalElements()`          | :x:                |
+| VerticalExtent              | `getVerticalCRS()`               | :heavy_check_mark: |
+| Party                       | `getName()`                      | :heavy_check_mark: |
+| Individual                  | `getPositionName()`              | :x:                |
+| Organisation                | `getLogo()`                      | :x:                |
+| LegalConstraints            | `getAccessConstraints()`         | :x:                |
+|                             | `getUseConstraints()`            | :x:                |
+|                             | `getOtherConstraints()`          | :x:                |
+| FeatureCatalogueDescription | `getFeatureCatalogueCitations()` | :heavy_check_mark: |
+| SampleDimension             | `getUnits()`                     | :x:                |
+| Distribution                | `getDistributionFormats()`       | :heavy_check_mark: |
+| Distributor                 | `getDistributorFormats()`        | :heavy_check_mark: |
+| Medium                      | `getDensityUnits()`              | :x:                |
+| Lineage                     | `getStatement()`                 | :heavy_check_mark: |
+|                             | `getProcessSteps()`              | :heavy_check_mark: |
+|                             | `getSources()`                   | :heavy_check_mark: |
+| Source                      | `getDescription()`               | :heavy_check_mark: |
+|                             | `getScope()`                     | :heavy_check_mark: |
+| AssociatedResource          | `getName()`                      | :heavy_check_mark: |
+|                             | `getMetadataReference()`         | :x:                |
+| DataQuality                 | `getReports()`                   | :heavy_check_mark: |
+|                             | `getLineage()`                   | :heavy_check_mark: |
+| ExtendedElementInformation  | `getObligation()`                | :heavy_check_mark: |
+|                             | `getCondition()`                 | :heavy_check_mark: |
+|                             | `getMaximumOccurrence()`         | :heavy_check_mark: |
+|                             | `getDomainValue()`               | :heavy_check_mark: |
+| Georectified                | `getCheckPointDescription()`     | :heavy_check_mark: |
+| Ellipsoid                   | `getSemiMinorAxis()`             | :heavy_check_mark: |
+|                             | `getInverseFlattening()`         | :heavy_check_mark: |
+|                             | `isIvfDefinitive()`              | :heavy_check_mark: |
+| PrimeMeridian               | `getGreenwichLongitude()`        | :heavy_check_mark: |
+| CoordinateSystemAxis        | `getRangeMeaning()`              | :x:                |
+| CoordinateOperation         | `getSourceCRS()`                 | :heavy_check_mark: |
+|                             | `getTargetCRS()`                 | :heavy_check_mark: |
+|                             | `getVersion()`                   | :heavy_check_mark: |
