@@ -3,6 +3,8 @@ the following issues were identified:
 
 # ISO 19157:2013
 
+Tracked on [ISO issue #472](https://github.com/ISO-TC211/StandardsTracker/issues/472).
+
 ## Table D.15 line 8:
 The following text:
 
