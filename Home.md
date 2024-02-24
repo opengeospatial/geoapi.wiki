@@ -1,6 +1,6 @@
 # GeoAPI roadmap
 
-The current release is GeoAPI 3.0.1, published as an
+The current release is GeoAPI 3.0.2, published as an
 [Open Geospatial Consortium standard](http://www.opengeospatial.org/standards/geoapi/).
 All future versions numbered 3._x_ shall be binary compatible with GeoAPI 3.0.
 Future versions numbered 4._x_ may have incompatible changes.
