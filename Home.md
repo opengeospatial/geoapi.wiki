@@ -21,7 +21,7 @@ Above roadmap is tentative and may change at any time.
 Completion status is given below.
 The current state of the work can be browsed at the following locations for convenience:
 
-* [OGC specification](https://opengeospatial.github.io/ogcna-auto-review/23-016.html)
+* [OGC specification](https://docs.ogc.org/DRAFTS/23-016.html)
 * [Java interfaces](http://www.geoapi.org/snapshot/javadoc/index.html)
 * [Python interfaces](http://www.geoapi.org/snapshot/python/index.html)
 
